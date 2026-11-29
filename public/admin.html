@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel de Lulo Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell admin-header">
+      <a class="brand" href="/" aria-label="Inicio de Lulo Boutique"><span>lulo<span class="brand-dot">.</span></span><small>BOUTIQUE</small></a>
+      <div><a class="text-button" href="/">Ver tienda</a><button id="logout" class="button outline" type="button" hidden>Cerrar sesión</button></div>
+    </div>
+  </header>
+  <main class="shell admin-main">
+    <section id="login" class="panel login" hidden aria-labelledby="login-title">
+      <p class="eyebrow">LULO BOUTIQUE</p>
+      <h1 id="login-title">Acceso del equipo</h1>
+      <form id="login-form">
+        <label>Correo electrónico<input required type="email" name="email" maxlength="254" autocomplete="username"></label>
+        <label>Contraseña<input required type="password" name="password" maxlength="200" autocomplete="current-password"></label>
+        <button class="button dark" type="submit">Iniciar sesión</button>
+        <p class="error" role="alert"></p>
+      </form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">PANEL DE GESTIÓN</p><h1>Tu boutique</h1></div>
+        <p id="identity" class="muted"></p>
+      </div>
+      <nav id="sections" aria-label="Secciones del panel"></nav>
+      <div id="workspace"></div>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+  <dialog class="dialog editor" id="editor" aria-labelledby="editor-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar ventana">×</button></form>
+    <div id="editor-content"></div>
+  </dialog>
+</body>
+</html>
