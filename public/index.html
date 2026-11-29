@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Descubre el catálogo de Lulo Boutique en Cartagena. Explora prendas, tallas y disponibilidad.">
+  <meta name="theme-color" content="#fbf8f5">
+  <title>Lulo Boutique · Moda en Cartagena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/store.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalogo">Ir al catálogo</a>
+  <div class="ribbon">MODA BOUTIQUE <span aria-hidden="true">◆</span> CARTAGENA, COLOMBIA</div>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Inicio de Lulo Boutique"><span>lulo<span class="brand-dot">.</span></span><small>BOUTIQUE</small></a>
+      <nav class="navigation" aria-label="Categorías">
+        <a href="#catalogo" data-category="">Catálogo</a>
+        <span id="nav-categories"></span>
+      </nav>
+      <form class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input type="search" id="search" aria-label="Buscar prendas" placeholder="Buscar prendas">
+      </form>
+      <button type="button" class="bag-button" id="open-bag" aria-label="Abrir bolsa, 0 artículos" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l1.5 13h-17zM9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span id="bag-count" aria-hidden="true">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">LULO BOUTIQUE <span></span> CARTAGENA</p>
+        <h1 id="hero-title">Viste como<br> <em>te sientes.</em></h1>
+        <p>Prendas que te acompañan desde un plan de día hasta una noche en la ciudad.</p>
+        <a class="button dark" href="#catalogo">Explorar colección</a>
+      </div>
+      <img src="/img/hero.jpg" alt="Dos modelos con conjuntos en rosa empolvado y marfil" width="1450" height="967" fetchpriority="high">
+    </section>
+
+    <section class="collection shell" id="catalogo" aria-labelledby="catalog-title">
+      <div class="collection-head">
+        <div><p class="eyebrow">EL CATÁLOGO</p><h2 id="catalog-title">Encuentra tu look</h2></div>
+        <span class="muted" id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="filters" id="filters" aria-label="Filtrar por categoría"></div>
+      <div class="product-grid" id="products"><p class="muted">Cargando prendas…</p></div>
+    </section>
+
+    <section class="trust" aria-label="Información de la tienda">
+      <div class="shell trust-inner">
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h17v15H3zM20 13h5l4 5v5h-9M20 18h9"/><circle cx="9" cy="24" r="3" fill="#f8eee9"/><circle cx="24" cy="24" r="3" fill="#f8eee9"/></svg><h3>Envíos seguros</h3><button class="text-button" data-info="shipping">Consulta opciones de entrega</button></div>
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 3c3 3 7 4 11 5v8c0 6-5 10-11 13C10 26 5 22 5 16V8c4-1 8-2 11-5Z"/><path d="m11 16 3 3 7-7"/></svg><h3>Garantía</h3><button class="text-button" data-info="warranty">Consulta las condiciones</button></div>
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M28 15a12 11 0 0 1-12 11h-3l-7 3 1-6a11 11 0 1 1 21-8Z"/><path d="M10 15h12M10 19h7"/></svg><h3>Atención directa</h3><a href="https://www.instagram.com/luloboutique_ctg/" target="_blank" rel="noopener">Escríbenos por Instagram</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#inicio" aria-label="Lulo Boutique, volver al inicio"><span>lulo<span class="brand-dot">.</span></span><small>BOUTIQUE</small></a>
+      <nav aria-label="Información legal">
+        <button class="text-button" data-info="privacy">Privacidad</button>
+        <button class="text-button" data-info="terms">Términos y condiciones</button>
+        <button class="text-button" data-info="payment">Información de pago</button>
+      </nav>
+      <nav aria-label="Redes sociales">
+        <a href="https://www.instagram.com/luloboutique_ctg/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@luloboutique_ctg" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="shell footer-bottom"><span>Lulo Boutique · Cartagena</span><a href="/admin">Acceso del equipo</a></div>
+  </footer>
+
+  <dialog id="detail" class="dialog detail" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar detalle">×</button></form>
+    <div id="detail-content"></div>
+  </dialog>
+  <dialog id="bag" class="dialog drawer" aria-labelledby="bag-title">
+    <div class="drawer-head">
+      <h2 id="bag-title">Tu bolsa</h2>
+      <form method="dialog"><button class="close" aria-label="Cerrar bolsa">×</button></form>
+    </div>
+    <div id="bag-content"></div>
+  </dialog>
+  <dialog id="information" class="dialog information" aria-labelledby="info-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar información">×</button></form>
+    <h2 id="info-title"></h2>
+    <p class="preserve" id="info-text"></p>
+    <a class="button dark" href="https://www.instagram.com/luloboutique_ctg/" target="_blank" rel="noopener">Contactar a la boutique</a>
+  </dialog>
+  <p id="announcement" class="screen-reader" role="status"></p>
+</body>
+</html>
