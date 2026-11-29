@@ -33,7 +33,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
 .header { background: var(--white); }
 .header-inner { display: grid; grid-template-columns: 1fr auto; gap: .55rem 1rem; align-items: center; padding-block: .65rem; }
 .brand { display: inline-grid; justify-items: center; justify-self: start; line-height: .81; }
-.brand > span { font: 600 2.7rem/.85 var(--serif); letter-spacing: -.08em; }
+.brand > span { font: 600 2.7rem/.85 var(--serif); letter-spacing: -.055em; }
 .brand-dot { color: var(--rose); }
 .brand small { font-size: .51rem; font-weight: 700; letter-spacing: .29em; margin-top: .37rem; }
 .navigation { display: none; min-width: 0; white-space: nowrap; }
