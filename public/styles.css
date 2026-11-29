@@ -36,7 +36,8 @@ h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
 .brand > span { font: 600 2.7rem/.85 var(--serif); letter-spacing: -.08em; }
 .brand-dot { color: var(--rose); }
 .brand small { font-size: .51rem; font-weight: 700; letter-spacing: .29em; margin-top: .37rem; }
-.navigation { display: none; white-space: nowrap; }
+.navigation { display: none; min-width: 0; white-space: nowrap; }
+.navigation a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .navigation a:hover, footer a:hover, .text-button:hover, .trust a:hover { color: var(--wine); text-decoration: underline; }
 #nav-categories { display: contents; }
 .search { grid-row: 2; grid-column: 1 / -1; display: flex; align-items: center; gap: .45rem; border: 1px solid var(--line); background: var(--paper); padding: 0 .7rem; border-radius: 3px; min-width: 0; }
@@ -64,13 +65,13 @@ h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
 .collection-head h2 { margin-top: .28rem; }
 .collection-head > span { font-size: .88rem; white-space: nowrap; }
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.35rem; }
-.chip { background: transparent; border: 1px solid var(--line); border-radius: 2rem; padding: .45rem .95rem; min-height: 2.55rem; font-size: .87rem; white-space: nowrap; }
+.chip { background: transparent; border: 1px solid var(--line); border-radius: 2rem; padding: .45rem .95rem; min-height: 2.55rem; max-width: 100%; font-size: .87rem; overflow-wrap: anywhere; }
 .chip[aria-pressed="true"], .chip:hover { background: var(--pink); color: var(--wine); border-color: #e2c2ba; }
 .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .7rem; }
 .product { display: flex; flex-direction: column; min-width: 0; }
 .product-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; background: var(--pink); aspect-ratio: .79; }
 .product-photo > img { width: 100%; height: 100%; object-fit: cover; object-position: center 33%; transition: transform .3s; }
-.product:nth-child(4) .product-photo > img { object-position: center 66%; }
+.product-photo > img[src="/img/jean.jpg"] { object-position: center 66%; }
 .product-photo:hover img { transform: scale(1.035); }
 .badge, .sample { position: absolute; z-index: 1; top: .55rem; padding: .23rem .47rem; font-weight: 700; font-size: .69rem; border-radius: 2px; }
 .badge { left: .55rem; background: #f7dedb; color: #692d32; }

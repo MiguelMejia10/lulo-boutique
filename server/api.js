@@ -32,6 +32,13 @@ function emailAddress(value) {
   return email;
 }
 
+function passwordValue(value, min) {
+  if (typeof value !== 'string' || value.length < min || value.length > 200) {
+    throw new Problem(400, 'Revisa la longitud de la contraseña.');
+  }
+  return value;
+}
+
 async function savePartner(db, id, data) {
   const email = emailAddress(data.email);
   if (!Array.isArray(data.permissions) || data.permissions.some(value => !permissions.includes(value))) {
@@ -39,7 +46,7 @@ async function savePartner(db, id, data) {
   }
   const access = JSON.stringify([...new Set(data.permissions)]);
   if (typeof data.active !== 'boolean') throw new Problem(400, 'Estado inválido.');
-  const password = data.password ? await passwordHash(string(data.password, 'contraseña', 200, 12)) : null;
+  const password = data.password ? await passwordHash(passwordValue(data.password, 12)) : null;
   if (!password && !id) throw new Problem(400, 'La contraseña debe tener al menos 12 caracteres.');
   return transaction(db, () => {
     const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
@@ -102,7 +109,7 @@ export function apiHandler(db, origin) {
     if (verb === 'POST' && pathname === '/api/login') {
       const data = await body(req);
       const email = emailAddress(data.email);
-      const password = string(data.password, 'contraseña', 200, 1);
+      const password = passwordValue(data.password, 1);
       const clearFailedAttempts = throttle(req, email);
       const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
       if (!await validPassword(user, password)) throw new Problem(401, 'Correo o contraseña incorrectos.');

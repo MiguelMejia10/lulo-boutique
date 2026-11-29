@@ -40,7 +40,7 @@ export function dashboard(db, user) {
   const result = { user };
   if (has('products') || has('inventory') || has('sales') || finance) {
     const variants = db.prepare('SELECT id, size, stock, revision FROM variants WHERE product_id = ? ORDER BY id');
-    const fields = `${publicFields}, active, revision${finance ? ', cost' : ''}`;
+    const fields = `${publicFields}, active, revision${finance ? ', cost, cost_known' : ''}`;
     const condition = has('products') || has('inventory') ? '' : 'WHERE active = 1';
     result.products = db.prepare(`SELECT ${fields} FROM products ${condition} ORDER BY active DESC, id DESC`)
       .all().map(product => ({ ...product, sizes: variants.all(product.id) }));
@@ -104,9 +104,9 @@ export function saveProduct(db, id, data, user) {
   const fields = [name, category, description, material, fit, image, price, previousPrice];
   if (id === null) {
     const { lastInsertRowid } = db.prepare(`
-      INSERT INTO products (name, category, description, material, fit, image, price, previous_price, cost, active)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(...fields, cost, Number(finance));
+      INSERT INTO products (name, category, description, material, fit, image, price, previous_price, cost, active, cost_known)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(...fields, cost, Number(finance), Number(finance));
     return { id: Number(lastInsertRowid) };
   }
 
@@ -114,8 +114,8 @@ export function saveProduct(db, id, data, user) {
   const updated = db.prepare(`
     UPDATE products SET name = ?, category = ?, description = ?, material = ?, fit = ?,
       image = ?, price = ?, previous_price = ?, cost = CASE WHEN ? THEN ? ELSE cost END,
-      revision = revision + 1 WHERE id = ? AND revision = ?
-  `).run(...fields, Number(finance), cost, id, revision);
+      cost_known = CASE WHEN ? THEN 1 ELSE cost_known END, revision = revision + 1 WHERE id = ? AND revision = ?
+  `).run(...fields, Number(finance), cost, Number(finance), id, revision);
   if (!updated.changes) throw new Problem(409, 'El artículo cambió. Actualiza el panel y vuelve a intentarlo.');
   return { id };
 }
@@ -124,6 +124,9 @@ export function productStatus(db, id, data, user) {
   if (typeof data.active !== 'boolean') throw new Problem(400, 'Estado inválido.');
   if (data.active && !user.permissions.includes('finance')) {
     throw new Problem(403, 'Publicar o restaurar un artículo requiere el permiso de costos y utilidades.');
+  }
+  if (data.active && !requireRow(db.prepare('SELECT cost_known FROM products WHERE id = ?').get(id)).cost_known) {
+    throw new Problem(409, 'Registra el costo del artículo antes de publicarlo.');
   }
   const result = db.prepare('UPDATE products SET active = ?, revision = revision + 1 WHERE id = ? AND revision = ?')
     .run(Number(data.active), id, integer(data.revision, 'versión'));

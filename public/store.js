@@ -46,7 +46,7 @@ function categories() {
 }
 
 const productImage = (product, loading = 'lazy') =>
-  `<img src="${html(product.image)}" alt="${html(product.name)}" loading="${loading}" width="432" height="990">`;
+  `<img src="${html(product.image)}" alt="${html(product.name)}" loading="${loading}" width="414" height="941">`;
 
 function price(product) {
   return `<span class="price">${money(product.price)}</span>${product.previous_price ? ` <s>${money(product.previous_price)}</s>` : ''}`;

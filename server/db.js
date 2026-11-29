@@ -51,6 +51,12 @@ export function openDatabase(path = process.env.DATABASE_PATH || 'data/lulo.sqli
       reason TEXT NOT NULL, user_id INTEGER NOT NULL REFERENCES users(id), created_at TEXT NOT NULL
     ) STRICT;
   `);
+  transaction(db, () => {
+    if (db.prepare('PRAGMA user_version').get().user_version === 0) {
+      db.exec('ALTER TABLE products ADD COLUMN cost_known INTEGER NOT NULL DEFAULT 1 CHECK(cost_known IN (0, 1))');
+      db.exec('PRAGMA user_version = 1');
+    }
+  });
   return db;
 }
 

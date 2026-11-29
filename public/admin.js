@@ -199,7 +199,7 @@ function editProduct(id) {
     field('Ajuste y medidas', input('fit', product.fit, 'maxlength="400"')),
     field('Precio (COP)', numeric('price', product.price, 1)),
     field('Precio anterior (opcional)', numeric('previous_price', product.previous_price, 1, 999999999, false)),
-    has('finance') ? field('Costo unitario (COP)', numeric('cost', product.cost)) : '',
+    has('finance') ? field('Costo unitario (COP)', numeric('cost', product.cost_known ? product.cost : '')) : '',
     field('Imagen actual o URL HTTPS', input('image', product.image === placeholderImage ? '' : product.image, 'maxlength="1200"'), 'full'),
     field('Subir foto (JPEG, PNG o WebP · hasta 3 MB)', '<input name="photo" type="file" accept="image/jpeg,image/png,image/webp">', 'full'),
   ];
